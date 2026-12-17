@@ -37,15 +37,51 @@ module = GetParams("module")
     Resuelvo catpcha tipo reCaptchav2
 """
 
+DEFAULT_CONNECT_TIMEOUT = 30   # seconds to establish the connection
+DEFAULT_READ_TIMEOUT = 300     # seconds to wait for POST response
+GET_READ_TIMEOUT = 60          # seconds to wait for GET responses
+
+POST = "POST"
+GET = "GET"
+
+def request(session: requests.Session, method, url, timeout, **kwargs):
+    try:
+        return session.request(method, url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        raise Exception(f"Could not connect to 2Captcha within {timeout[0]:g} seconds.")
+    except requests.exceptions.ReadTimeout:
+        raise Exception(f"2Captcha did not respond within {timeout[1]:g} seconds.")
+    except requests.exceptions.ConnectionError as e:
+        raise Exception(f"Connection error with 2Captcha: {e}")
+
+def to_seconds(timeout_value, default):
+    timeout = default
+    if timeout_value not in (None, ""):
+        try:
+            timeout = float(timeout_value)
+        except ValueError:
+            raise Exception("The timeout must be a number in seconds")
+        if timeout_value <= 0:
+            raise Exception("The Timeout must be greater than 0")
+
+    return timeout
+
+def captcha_url(captcha_id) -> str:
+    return "http://2captcha.com/res.php?key={}&action=get&id={}".format(API_KEY, captcha_id)
+
 try:
     if module == "ReCaptchaV2":
         key = GetParams("key")
         token = GetParams("token")
         url = GetParams("url")
         var_ = GetParams("result")
+        connect_timeout = GetParams("connect_timeout") or ""
+        get_read_timeout = GetParams("get_read_timeout") or ""
 
         if key and token:
             try:
+                timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(get_read_timeout, GET_READ_TIMEOUT))
+
                 # Add these values
                 API_KEY = key  # Your 2captcha API KEY
                 site_key = token  # site-key, read the 2captcha docs on how to get this
@@ -53,23 +89,22 @@ try:
                 proxy = None #'127.0.0.1:6969'  # example proxy
 
                 #proxy = {'http': 'http://' + proxy, 'https': 'https://' + proxy}
-
                 s = requests.Session()
 
                 # here we post site key to 2captcha to get captcha ID (and we parse it here too)
                 url_captcha  = "http://2captcha.com/in.php?key={}&method=userrecaptcha&googlekey={}&pageurl={}".format(API_KEY, site_key, url)
                 
-                captcha_id = s.get(url_captcha, proxies=proxy).text.split('|')
+                captcha_id = request(s, GET, url_captcha, timeout, proxies=proxy).text.split('|')
                 try:
                     captcha_id = captcha_id[1]
                 except:
                     raise Exception(captcha_id[0])
                 # then we parse gresponse from 2captcha response
-                recaptcha_answer = s.get("http://2captcha.com/res.php?key={}&action=get&id={}".format(API_KEY, captcha_id), proxies=proxy).text
+                recaptcha_answer = request(s, GET, captcha_url(captcha_id), timeout, proxies=proxy).text
                 print("solving ref captcha...")
                 while 'CAPCHA_NOT_READY' in recaptcha_answer:
                     sleep(5)
-                    recaptcha_answer = s.get("http://2captcha.com/res.php?key={}&action=get&id={}".format(API_KEY, captcha_id), proxies=proxy).text
+                    recaptcha_answer = request(s, GET, captcha_url(captcha_id), timeout, proxies=proxy).text
                     print(recaptcha_answer)
                 if not 'OK' in recaptcha_answer:
                     raise Exception(recaptcha_answer)
@@ -89,9 +124,12 @@ try:
         token = GetParams("token")
         url = GetParams("url")
         var_ = GetParams("result")
+        connect_timeout = GetParams("connect_timeout") or ""
+        get_read_timeout = GetParams("get_read_timeout") or ""
 
         if key and token:
             try:
+                timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(get_read_timeout, GET_READ_TIMEOUT))
                 API_KEY = key
                 site_key = token
                 proxy = None
@@ -100,17 +138,17 @@ try:
 
                 url_captcha = "http://2captcha.com/in.php?key={}&method=hcaptcha&sitekey={}&pageurl={}".format(API_KEY, site_key, url)
                 
-                captcha_id = s.get(url_captcha, proxies=proxy).text.split('|')
+                captcha_id = request(s, GET, url_captcha, timeout, proxies=proxy).text.split('|')
                 try:
                     captcha_id = captcha_id[1]
                 except:
                     raise Exception(captcha_id[0])
 
-                recaptcha_answer = s.get("http://2captcha.com/res.php?key={}&action=get&id={}".format(API_KEY, captcha_id), proxies=proxy).text
+                recaptcha_answer = request(s, GET, captcha_url(captcha_id), timeout, proxies=proxy).text
                 print("solving hCaptcha...")
                 while 'CAPCHA_NOT_READY' in recaptcha_answer:
                     sleep(5)
-                    recaptcha_answer = s.get("http://2captcha.com/res.php?key={}&action=get&id={}".format(API_KEY, captcha_id), proxies=proxy).text
+                    recaptcha_answer = request(s, GET, captcha_url(captcha_id), timeout, proxies=proxy).text
                     print(recaptcha_answer)
                 if not 'OK' in recaptcha_answer:
                     raise Exception(recaptcha_answer)
@@ -133,8 +171,15 @@ try:
         key = GetParams("key")
         path_ = GetParams("path")
         var_ = GetParams("result")
+        connect_timeout = GetParams("connect_timeout") or ""
+        get_read_timeout = GetParams("get_read_timeout") or ""
+        read_timeout = GetParams("read_timeout") or ""
+
         print(var_)
         if key and path_:
+            post_timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(read_timeout, DEFAULT_READ_TIMEOUT))
+            get_timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(get_read_timeout, GET_READ_TIMEOUT))
+
             # Add these values
             API_KEY = key  # Your 2captcha API KEY
 
@@ -150,18 +195,18 @@ try:
             file_ = open(path_, 'rb')
             files = {'file': file_}
             data = {'key': key, 'method': 'post', 'regsense': 1}
-            res = s.post(url, files=files, data=data).text
+            res = request(s, POST, url, post_timeout, files=files, data=data).text
             captcha_id = res.split('|')
 
             if not 'OK' in captcha_id:
                 raise Exception(captcha_id[0])
             captcha_id = captcha_id[1]
             # then we parse gresponse from 2captcha response
-            recaptcha_answer = s.get("http://2captcha.com/res.php?key={}&action=get&id={}".format(API_KEY, captcha_id), proxies=proxy).text
+            recaptcha_answer = request(s, GET, captcha_url(captcha_id), get_timeout, proxies=proxy).text
             print("solving ref captcha...")
             while 'CAPCHA_NOT_READY' in recaptcha_answer:
                 sleep(5)
-                recaptcha_answer = s.get("http://2captcha.com/res.php?key={}&action=get&id={}".format(API_KEY, captcha_id), proxies=proxy).text
+                recaptcha_answer = request(s, GET, captcha_url(captcha_id), get_timeout, proxies=proxy).text
                 print(recaptcha_answer)
             if not 'OK' in recaptcha_answer:
                 raise Exception(recaptcha_answer)

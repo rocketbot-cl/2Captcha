@@ -1,3 +1,7 @@
+
+
+
+
 # 2Captcha
   
 Module to solve recatpchas with 2Captcha  
@@ -82,8 +86,10 @@ Resolve ReCaptcha with an API of https://2captcha.com mas información https://2
 | --- | --- | --- |
 |Important Data|||
 |Key 2Captcha|Key provided by 2Captcha|Key|
-|Url de la página que tiene ReCaptcha \| pageurl|Url of the page that has ReCaptcha|Page url|
-|Token ReCaptcha \| sitekey||Token|
+|Url de la página que tiene ReCaptcha | pageurl|Url of the page that has ReCaptcha|Page url|
+|Token ReCaptcha | sitekey||Token|
+|Connection timeout (sec)|Maximum seconds to establish the connection with 2Captcha. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.|60|
 |Variable where the result of 2Captcha is stored|Variable where to save the result|Variable|
 
 ### Resolve hCaptcha
@@ -93,8 +99,10 @@ Resolve hCaptcha with an API of https://2captcha.com mas información https://2c
 | --- | --- | --- |
 |Important Data|||
 |Key 2Captcha|Key provided by 2Captcha|Key|
-|Url de la página que tiene hCaptcha \| pageurl|Url of the page that has hCaptcha|Page url|
-|Token hCaptcha \| sitekey||Token|
+|Url de la página que tiene hCaptcha | pageurl|Url of the page that has hCaptcha|Page url|
+|Token hCaptcha | sitekey||Token|
+|Connection timeout (sec)|Maximum seconds to establish the connection with 2Captcha. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.|60|
 |Variable where the result of 2Captcha is stored|Variable where to save the result|Variable|
 
 ### Resolve Image Captcha
@@ -104,4 +112,7 @@ Resolve a Image Captcha with an API of https://2captcha.com more information htt
 | --- | --- | --- |
 |Key 2Captcha|Key provided by 2Captcha|Key|
 |Path to the image on your computer|Path where the captcha image is located|C:/Users/User/Desktop/captcha.png|
+|Connection timeout (sec)|Maximum seconds to establish the connection with 2Captcha. Default 30.|30|
+|Response timeout POST (sec)|Maximum seconds to wait for the response of the image upload. Default 300 (5 min). If exceeded, the command raises an error.|300|
+|Response timeout GET (sec)|Maximum seconds to wait for the response. Default 60 (1 min). If exceeded, the command raises an error.|60|
 |Variable where the result of 2Captcha is stored|Variable to save the result|Variable|
