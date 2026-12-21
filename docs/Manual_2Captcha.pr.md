@@ -1,3 +1,7 @@
+
+
+
+
 # 2Captcha
   
 Módulo para resolver recatpchas com o 2Captcha  
@@ -84,8 +88,10 @@ Resolva o ReCaptcha com a API https://2captcha.com Mais informações https://2c
 | --- | --- | --- |
 |Dados importantes|||
 |Key 2Captcha|Chave fornecida pelo 2Captcha|Key|
-|Url da página que tem ReCaptcha \| pageurl|Url da página que tem ReCaptcha|Url da página|
-|Token ReCaptcha \| sitekey||Token|
+|Url da página que tem ReCaptcha | pageurl|Url da página que tem ReCaptcha|Url da página|
+|Token ReCaptcha | sitekey||Token|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o 2Captcha. Padrão 30.|30|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro.|60|
 |Variável onde o resultado do 2Captcha é armazenado|Variável onde salvar o resultado|Variable|
 
 ### Resolver hCaptcha
@@ -95,8 +101,10 @@ Resolva o hCaptcha com a API https://2captcha.com Mais informações https://2ca
 | --- | --- | --- |
 |Dados importantes|||
 |Key 2Captcha|Chave fornecida pelo 2Captcha|Key|
-|Url da página que tem hCaptcha \| pageurl|Url da página que tem hCaptcha|Url da página|
-|Token hCaptcha \| sitekey||Token|
+|Url da página que tem hCaptcha | pageurl|Url da página que tem hCaptcha|Url da página|
+|Token hCaptcha | sitekey||Token|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o 2Captcha. Padrão 30.|30|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro.|60|
 |Variável onde o resultado do 2Captcha é armazenado|Variável onde salvar o resultado|Variable|
 
 ### Resolver Captcha Imagen
@@ -106,4 +114,7 @@ Resolva um Captcha de imagem com a API https://2captcha.com mais informações h
 | --- | --- | --- |
 |Key 2Captcha|Key fornecida pelo 2Captcha|Key|
 |Caminho para a imagem no seu computador|Caminho onde a imagem do captcha está localizada|C:/Users/User/Desktop/captcha.png|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o 2Captcha. Padrão 30.|30|
+|Tempo máximo de resposta POST (seg)|Segundos máximos de espera da resposta do upload da imagem. Padrão 300 (5 min). Se excedido, o comando gera um erro.|300|
+|Tempo máximo de resposta GET (seg)|Segundos máximos de espera da resposta. Padrão 60 (1 min). Se excedido, o comando gera um erro.|60|
 |Variável onde o resultado do 2Captcha é armazenado|Variável para salvar o resultado|Variable|

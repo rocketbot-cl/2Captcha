@@ -1,3 +1,7 @@
+
+
+
+
 # 2Captcha
   
 Módulo para resolver recatpchas con 2Captcha  
@@ -83,8 +87,10 @@ Resuelve ReCaptcha con API de https://2captcha.com mas información https://2cap
 | --- | --- | --- |
 |Datos importantes|||
 |Key 2Captcha|Key provista por 2Captcha|Key|
-|Page url that has ReCaptcha \| pageurl|Url de la página que tiene ReCaptcha|Url de la página|
-|Token ReCaptcha \| sitekey||Token|
+|Page url that has ReCaptcha | pageurl|Url de la página que tiene ReCaptcha|Url de la página|
+|Token ReCaptcha | sitekey||Token|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con 2Captcha. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.|60|
 |Variable donde se almacena el resultado de 2Captcha|Variable donde guardar el resultado|Variable|
 
 ### Resolver hCaptcha
@@ -94,8 +100,10 @@ Resuelve hCaptcha con API de https://2captcha.com mas información https://2capt
 | --- | --- | --- |
 |Datos importantes|||
 |Key 2Captcha|Key provista por 2Captcha|Key|
-|Page url that has hCaptcha \| pageurl|Url de la página que tiene hCaptcha|Url de la página|
-|Token hCaptcha \| sitekey||Token|
+|Page url that has hCaptcha | pageurl|Url de la página que tiene hCaptcha|Url de la página|
+|Token hCaptcha | sitekey||Token|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con 2Captcha. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.|60|
 |Variable donde se almacena el resultado de 2Captcha|Variable donde guardar el resultado|Variable|
 
 ### Resolver Captcha Imagen
@@ -105,4 +113,7 @@ Resuelve un Captcha tipo imagen con API de https://2captcha.com mas información
 | --- | --- | --- |
 |Key 2Captcha|Key provista por 2Captcha|Key|
 |Ruta a la imagen en su equipo|Ruta donde se encuentra la imagen del captcha|C:/Users/User/Desktop/captcha.png|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con 2Captcha. Por defecto 30.|30|
+|Tiempo máximo de respuesta POST (seg)|Segundos máximos de espera de la respuesta de la subida de la imagen. Por defecto 300 (5 min). Si se supera, el comando lanza un error.|300|
+|Tiempo máximo de respuesta GET (seg)|Segundos máximos de espera de la respuesta. Por defecto 60 (1 min). Si se supera, el comando lanza un error.|60|
 |Variable donde se almacena el resultado de 2Captcha|Variable donde guardar el resultado|Variable|
